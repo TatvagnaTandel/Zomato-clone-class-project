@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  --ink: #291b17;
+  --accent: #a32e28;
+  --paper: #fffcf7;
+  --line: #eadbd0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.shell { width: min(1140px, calc(100% - 3rem)); margin-inline: auto; }
+.site-header { background: #2a1b16; color: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.wordmark { color: #fff; font-size: 1.8rem; font-weight: 800; letter-spacing: -.07em; text-decoration: none; }
+.wordmark span { color: #ffa992; }
+nav { display: flex; align-items: center; gap: clamp(.8rem, 4vw, 2.25rem); }
+nav a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.site-header a:focus-visible { outline-color: #ffd2b9; }
+.app-link { color: #ffd2b9; }
+
+.hero {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-height: 430px;
+  background: #261b16;
+  color: #fff;
+  border-radius: 1.5rem;
+  margin-top: 2rem;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1b110ded 0%, #1b110dd4 34%, #1b110d36 80%);
+}
+.hero-copy { padding: clamp(2rem, 5vw, 4.5rem); align-self: center; }
+.hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 58%; border-radius: inherit; }
+.eyebrow { margin: 0 0 1rem; color: #ffd2b9; font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+h1 { margin: 0; max-width: 16ch; font-size: clamp(3rem, 5.65vw, 5.25rem); line-height: .98; letter-spacing: -.06em; }
+h1 em { color: #ffd2b9; font-weight: 400; }
+.hint { max-width: 40ch; margin: 1.4rem 0; color: #f4e1d7; }
+
+.picker { color: var(--ink); position: relative; max-width: 21rem; }
+.picker summary {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  min-height: 56px;
+  padding: .75rem 1rem;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.picker summary::-webkit-details-marker { display: none; }
+.pin { width: .85rem; height: .85rem; border: .16rem solid var(--accent); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.caret { width: .5rem; height: .5rem; margin-left: auto; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); }
+.picker[open] .caret { transform: rotate(225deg); }
+.picker ul, .city-grid { margin: 0; padding: 0; list-style: none; }
+.picker ul { position: absolute; z-index: 1; inset: calc(100% + .4rem) 0 auto; background: #fff; border: 1px solid var(--line); border-radius: .65rem; padding: .35rem; box-shadow: 0 10px 30px #291b171a; }
+.picker li a { display: block; padding: .45rem .65rem; border-radius: .35rem; text-decoration: none; }
+.picker li a:hover { background: #f9efe4; color: var(--accent); }
+
+.cities { padding-block: 2.75rem 4rem; }
+.cities h2 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.04em; line-height: 1.1; margin: 0 0 1.25rem; }
+.city-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.city-grid a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 58px; padding: .75rem 1.15rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; font-weight: 650; text-decoration: none; }
+.city-grid a:hover { border-color: var(--accent); }
+.city-grid span { color: var(--accent); }
+
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 2rem); }
+  .header-inner { min-height: 62px; }
+  .hero { min-height: 385px; margin-top: 1rem; }
+  .hero::before { background: #1b110dcc; }
+  .city-grid { grid-template-columns: repeat(2, 1fr); }
+}
